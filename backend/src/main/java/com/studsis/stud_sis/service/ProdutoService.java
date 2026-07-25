@@ -1,0 +1,98 @@
+package com.studsis.stud_sis.service;
+
+import com.studsis.stud_sis.dto.GrupoResponseDTO;
+import com.studsis.stud_sis.dto.ProdutoRequestDTO;
+import com.studsis.stud_sis.dto.ProdutoResponseDTO;
+import com.studsis.stud_sis.exception.ResourceNotFoundException;
+import com.studsis.stud_sis.model.Grupo;
+import com.studsis.stud_sis.model.Produto;
+import com.studsis.stud_sis.repository.GrupoRepository;
+import com.studsis.stud_sis.repository.ProdutoRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProdutoService {
+
+    private final ProdutoRepository produtoRepository;
+    private final GrupoRepository grupoRepository;
+
+    public ProdutoService(ProdutoRepository produtoRepository, GrupoRepository grupoRepository) {
+        this.produtoRepository = produtoRepository;
+        this.grupoRepository = grupoRepository;
+    }
+
+    public List<ProdutoResponseDTO> listar() {
+        return produtoRepository.findAll()
+                .stream()
+                .map(this::toResponseDTO)
+                .toList();
+    }
+
+    public ProdutoResponseDTO buscarPorId(Long id) {
+        return toResponseDTO(buscarEntidadePorId(id));
+    }
+
+    public ProdutoResponseDTO criar(ProdutoRequestDTO dto) {
+        Produto produto = Produto.builder()
+                .nome(dto.nome())
+                .descricao(dto.descricao())
+                .preco(dto.preco())
+                .quantidadeEstoque(dto.quantidadeEstoque())
+                .ativo(dto.ativo())
+                .grupo(buscarGrupo(dto.grupoId()))
+                .build();
+
+        return toResponseDTO(produtoRepository.save(produto));
+    }
+
+    public ProdutoResponseDTO atualizar(Long id, ProdutoRequestDTO dto) {
+        Produto produto = buscarEntidadePorId(id);
+
+        produto.setNome(dto.nome());
+        produto.setDescricao(dto.descricao());
+        produto.setPreco(dto.preco());
+        produto.setQuantidadeEstoque(dto.quantidadeEstoque());
+        produto.setAtivo(dto.ativo());
+        produto.setGrupo(buscarGrupo(dto.grupoId()));
+
+        return toResponseDTO(produtoRepository.save(produto));
+    }
+
+    public void deletar(Long id) {
+        produtoRepository.delete(buscarEntidadePorId(id));
+    }
+
+    private Produto buscarEntidadePorId(Long id) {
+        return produtoRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com id: " + id));
+    }
+
+    private Grupo buscarGrupo(Long grupoId) {
+        if (grupoId == null) {
+            return null;
+        }
+
+        return grupoRepository.findById(grupoId)
+                .orElseThrow(() -> new ResourceNotFoundException("Grupo não encontrado com id: " + grupoId));
+    }
+
+    private ProdutoResponseDTO toResponseDTO(Produto produto) {
+        Grupo grupo = produto.getGrupo();
+        GrupoResponseDTO grupoDTO = grupo == null
+                ? null
+                : new GrupoResponseDTO(grupo.getId(), grupo.getNome(), grupo.getAtivo());
+
+        return new ProdutoResponseDTO(
+                produto.getId(),
+                produto.getNome(),
+                produto.getDescricao(),
+                produto.getPreco(),
+                produto.getQuantidadeEstoque(),
+                produto.getAtivo(),
+                grupoDTO
+        );
+    }
+
+}
