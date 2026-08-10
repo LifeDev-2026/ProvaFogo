@@ -14,8 +14,11 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.springframework.data.annotation.CreatedDate;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "produto", schema = "sch_empresa")
@@ -49,5 +52,9 @@ public class Produto {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "grupo_id", nullable = true)
     private Grupo grupo;
+
+    @CreationTimestamp
+    @Column(name = "data_cadastro_produto", nullable = false)
+    private LocalDateTime dataCadastroProduto;
 
 }
