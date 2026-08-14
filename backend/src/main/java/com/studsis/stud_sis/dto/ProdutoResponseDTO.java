@@ -1,6 +1,7 @@
 package com.studsis.stud_sis.dto;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public record ProdutoResponseDTO(
         Long id,
@@ -9,6 +10,7 @@ public record ProdutoResponseDTO(
         BigDecimal preco,
         Integer quantidadeEstoque,
         Boolean ativo,
-        GrupoResponseDTO grupo
+        GrupoResponseDTO grupo,
+        LocalDateTime dataCadastroProduto
 ) {
 }
