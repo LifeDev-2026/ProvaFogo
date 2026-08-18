@@ -60,7 +60,8 @@ public class GrupoService {
         return new GrupoResponseDTO(
                 grupo.getId(),
                 grupo.getNome(),
-                grupo.getAtivo()
+                grupo.getAtivo(),
+                grupo.getDataCriacao()
         );
     }
 
