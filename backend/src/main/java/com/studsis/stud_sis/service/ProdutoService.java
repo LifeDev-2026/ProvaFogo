@@ -92,8 +92,7 @@ public class ProdutoService {
                 produto.getQuantidadeEstoque(),
                 produto.getAtivo(),
                 grupoDTO,
-                produto.getDataCadastroProduto()
-        );
+                produto.getDataCadastroProduto(),
+                produto.getNatureza());
     }
-
 }

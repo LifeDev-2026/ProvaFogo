@@ -1,5 +1,6 @@
 package com.studsis.stud_sis.dto;
 
+import com.studsis.stud_sis.model.NaturezaProduto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -11,6 +12,7 @@ public record ProdutoResponseDTO(
         Integer quantidadeEstoque,
         Boolean ativo,
         GrupoResponseDTO grupo,
-        LocalDateTime dataCadastroProduto
+        LocalDateTime dataCadastroProduto,
+        NaturezaProduto natureza
 ) {
 }
