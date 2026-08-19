@@ -42,6 +42,7 @@ public class ProdutoService {
                 .quantidadeEstoque(dto.quantidadeEstoque())
                 .ativo(dto.ativo())
                 .grupo(buscarGrupo(dto.grupoId()))
+                .natureza(dto.natureza())
                 .build();
 
         return toResponseDTO(produtoRepository.save(produto));
@@ -56,6 +57,7 @@ public class ProdutoService {
         produto.setQuantidadeEstoque(dto.quantidadeEstoque());
         produto.setAtivo(dto.ativo());
         produto.setGrupo(buscarGrupo(dto.grupoId()));
+        produto.setNatureza(dto.natureza());
 
         return toResponseDTO(produtoRepository.save(produto));
     }
