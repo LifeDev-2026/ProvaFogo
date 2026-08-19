@@ -82,7 +82,7 @@ public class ProdutoService {
         Grupo grupo = produto.getGrupo();
         GrupoResponseDTO grupoDTO = grupo == null
                 ? null
-                : new GrupoResponseDTO(grupo.getId(), grupo.getNome(), grupo.getAtivo());
+                : new GrupoResponseDTO(grupo.getId(), grupo.getNome(), grupo.getAtivo(),grupo.getDataCriacao());
 
         return new ProdutoResponseDTO(
                 produto.getId(),
