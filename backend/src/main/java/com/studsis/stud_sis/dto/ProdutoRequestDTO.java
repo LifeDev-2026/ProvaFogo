@@ -1,5 +1,6 @@
 package com.studsis.stud_sis.dto;
 
+import com.studsis.stud_sis.model.NaturezaProduto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -25,7 +26,8 @@ public record ProdutoRequestDTO(
         @NotNull(message = "Informe se o produto está ativo")
         Boolean ativo,
 
-        Long grupoId
+        Long grupoId,
+        NaturezaProduto natureza
 
 ) {
 }
