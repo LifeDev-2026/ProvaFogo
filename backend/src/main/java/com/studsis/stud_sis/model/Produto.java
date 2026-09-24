@@ -1,5 +1,6 @@
 package com.studsis.stud_sis.model;
 
+import com.studsis.stud_sis.enums.UnidadeMedida;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -51,6 +52,8 @@ public class Produto {
     @Column(name = "natureza", nullable = false)
     private NaturezaProduto natureza;
 
-
+    @Enumerated(EnumType.STRING)// traduz o  para o banco
+    @Column(name ="unidade_medida", nullable = false)
+    private UnidadeMedida unidadeMedida;
 
 }

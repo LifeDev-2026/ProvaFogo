@@ -1,5 +1,6 @@
 package com.studsis.stud_sis.dto;
 
+import com.studsis.stud_sis.enums.UnidadeMedida;
 import com.studsis.stud_sis.model.NaturezaProduto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,7 +28,10 @@ public record ProdutoRequestDTO(
         Boolean ativo,
 
         Long grupoId,
-        NaturezaProduto natureza
+        NaturezaProduto natureza,
+
+        @NotNull(message = "Unidade de medida é obrigatoria")
+        UnidadeMedida unidadeMedida
 
 ) {
 }

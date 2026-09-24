@@ -43,6 +43,7 @@ public class ProdutoService {
                 .ativo(dto.ativo())
                 .grupo(buscarGrupo(dto.grupoId()))
                 .natureza(dto.natureza())
+                .unidadeMedida(dto.unidadeMedida()) //cria no banco de dados o novo produto
                 .build();
 
         return toResponseDTO(produtoRepository.save(produto));
@@ -58,6 +59,7 @@ public class ProdutoService {
         produto.setAtivo(dto.ativo());
         produto.setGrupo(buscarGrupo(dto.grupoId()));
         produto.setNatureza(dto.natureza());
+        produto.setUnidadeMedida(dto.unidadeMedida());
 
         return toResponseDTO(produtoRepository.save(produto));
     }
@@ -95,6 +97,7 @@ public class ProdutoService {
                 produto.getAtivo(),
                 grupoDTO,
                 produto.getDataCadastroProduto(),
-                produto.getNatureza());
-    }
+                produto.getNatureza(),
+                produto.getUnidadeMedida());
+    }//pega os dados "crus" do banco (Produto) e transforma no formato que a API vai devolver pro cliente (ProdutoResponseDTO), tratando o caso do grupo ser opcional.
 }
