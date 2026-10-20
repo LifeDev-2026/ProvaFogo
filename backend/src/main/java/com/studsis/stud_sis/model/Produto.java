@@ -1,6 +1,6 @@
 package com.studsis.stud_sis.model;
 
-import com.studsis.stud_sis.enums.UnidadeMedida;
+import com.studsis.stud_sis.model.UnidadeMedida;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,6 +10,7 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
 
 @Entity
 @Table(name = "produto", schema = "sch_empresa")
@@ -40,9 +41,9 @@ public class Produto {
     @Column(name = "ativo", nullable = false)
     private Boolean ativo;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "grupo_id", nullable = true)
-    private Grupo grupo;
+    @ManyToOne(fetch = FetchType.LAZY) // parecido
+    @JoinColumn(name = "grupo_id", nullable = true)//parecido
+    private Grupo grupo; //parecido
 
     @CreationTimestamp
     @Column(name = "data_cadastro_produto", nullable = false)
@@ -52,8 +53,10 @@ public class Produto {
     @Column(name = "natureza", nullable = false)
     private NaturezaProduto natureza;
 
-    @Enumerated(EnumType.STRING)// traduz o  para o banco
-    @Column(name ="unidade_medida", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "unidade_medida_id", nullable = false)
     private UnidadeMedida unidadeMedida;
+
+
 
 }
