@@ -38,11 +38,14 @@ public class ProdutoService {
         Produto produto = Produto.builder()
                 .nome(dto.nome())
                 .descricao(dto.descricao())
-                .preco(dto.preco())
+                .preco_compra(dto.preco_compra())
                 .quantidadeEstoque(dto.quantidadeEstoque())
                 .ativo(dto.ativo())
                 .grupo(buscarGrupo(dto.grupoId()))
                 .natureza(dto.natureza())
+                .referencia(dto.referencia())
+                .codigo_EAN(dto.cod_EAN())
+                .imagem(dto.imagem())
                 .build();
 
         return toResponseDTO(produtoRepository.save(produto));
@@ -53,11 +56,14 @@ public class ProdutoService {
 
         produto.setNome(dto.nome());
         produto.setDescricao(dto.descricao());
-        produto.setPreco(dto.preco());
+        produto.setPreco_compra(dto.preco_compra());
         produto.setQuantidadeEstoque(dto.quantidadeEstoque());
         produto.setAtivo(dto.ativo());
         produto.setGrupo(buscarGrupo(dto.grupoId()));
         produto.setNatureza(dto.natureza());
+        produto.setReferencia(dto.referencia());
+        produto.setCodigo_EAN(dto.cod_EAN());
+        produto.setImagem(dto.imagem());
 
         return toResponseDTO(produtoRepository.save(produto));
     }
@@ -90,11 +96,15 @@ public class ProdutoService {
                 produto.getId(),
                 produto.getNome(),
                 produto.getDescricao(),
-                produto.getPreco(),
+                produto.getPreco_compra(),
                 produto.getQuantidadeEstoque(),
                 produto.getAtivo(),
                 grupoDTO,
                 produto.getDataCadastroProduto(),
-                produto.getNatureza());
+                produto.getNatureza(),
+                produto.getReferencia(),
+                produto.getCodigo_EAN(),
+                produto.getImagem()
+        );
     }
 }
