@@ -37,12 +37,12 @@ public UnidadeMedidaResponseDTO buscarPorId(Long id){
 }
 
 public UnidadeMedidaResponseDTO criar(UnidadeMedidaRequestDTO dto){
-    UnidadeMedida unidadeMedida= UnidadeMedida.builder()// construtor personalizado
+    UnidadeMedida unidadeMedida= UnidadeMedida.builder()
             .descricao(dto.descricao())
             .sigla(dto.sigla())
             .observacao(dto.observacao())
             .ativo(dto.ativo())
-            .build(); // entrega o objeto pronto
+            .build();
 
     return toResponseDTO(unidadeMedidaRepository.save(unidadeMedida));
 
@@ -67,7 +67,7 @@ private UnidadeMedida buscarEntidadePorId(Long id){
         return unidadeMedidaRepository.findById(id)
             .orElseThrow(()->new ResourceNotFoundException("Unidade de Medida não encontrada com id" + id));
 }
-// nao criei o metodo de buscar grupo por id
+
 
 public UnidadeMedidaResponseDTO toResponseDTO(UnidadeMedida unidadeMedida){
     return  new UnidadeMedidaResponseDTO(

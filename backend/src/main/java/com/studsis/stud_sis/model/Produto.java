@@ -41,9 +41,9 @@ public class Produto {
     @Column(name = "ativo", nullable = false)
     private Boolean ativo;
 
-    @ManyToOne(fetch = FetchType.LAZY) // parecido
-    @JoinColumn(name = "grupo_id", nullable = true)//parecido
-    private Grupo grupo; //parecido
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "grupo_id", nullable = true)
+    private Grupo grupo;
 
     @CreationTimestamp
     @Column(name = "data_cadastro_produto", nullable = false)
