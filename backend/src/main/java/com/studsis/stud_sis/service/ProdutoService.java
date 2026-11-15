@@ -6,8 +6,10 @@ import com.studsis.stud_sis.dto.ProdutoResponseDTO;
 import com.studsis.stud_sis.exception.ResourceNotFoundException;
 import com.studsis.stud_sis.model.Grupo;
 import com.studsis.stud_sis.model.Produto;
+import com.studsis.stud_sis.model.UnidadeMedida;
 import com.studsis.stud_sis.repository.GrupoRepository;
 import com.studsis.stud_sis.repository.ProdutoRepository;
+import com.studsis.stud_sis.repository.UnidadeMedidaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,10 +19,12 @@ public class ProdutoService {
 
     private final ProdutoRepository produtoRepository;
     private final GrupoRepository grupoRepository;
+    private final UnidadeMedidaRepository unidadeMedidaRepository;
 
-    public ProdutoService(ProdutoRepository produtoRepository, GrupoRepository grupoRepository) {
+    public ProdutoService(UnidadeMedidaRepository unidadeMedidaRepository,ProdutoRepository produtoRepository, GrupoRepository grupoRepository) {
         this.produtoRepository = produtoRepository;
         this.grupoRepository = grupoRepository;
+        this.unidadeMedidaRepository = unidadeMedidaRepository;
     }
 
     public List<ProdutoResponseDTO> listar() {
@@ -43,6 +47,7 @@ public class ProdutoService {
                 .ativo(dto.ativo())
                 .grupo(buscarGrupo(dto.grupoId()))
                 .natureza(dto.natureza())
+                .unidadeMedida(buscarUnidadeMedida(dto.unidadeMedida()))
                 .referencia(dto.referencia())
                 .codigo_EAN(dto.cod_EAN())
                 .imagem(dto.imagem())
@@ -61,9 +66,7 @@ public class ProdutoService {
         produto.setAtivo(dto.ativo());
         produto.setGrupo(buscarGrupo(dto.grupoId()));
         produto.setNatureza(dto.natureza());
-        produto.setReferencia(dto.referencia());
-        produto.setCodigo_EAN(dto.cod_EAN());
-        produto.setImagem(dto.imagem());
+        produto.setUnidadeMedida(buscarUnidadeMedida(dto.unidadeMedida()));
 
         return toResponseDTO(produtoRepository.save(produto));
     }
@@ -73,6 +76,9 @@ public class ProdutoService {
     }
 
     private Produto buscarEntidadePorId(Long id) {
+        if (id == null) {
+            return null;
+        }
         return produtoRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Produto não encontrado com id: " + id));
     }
@@ -84,6 +90,14 @@ public class ProdutoService {
 
         return grupoRepository.findById(grupoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Grupo não encontrado com id: " + grupoId));
+    }
+    private UnidadeMedida buscarUnidadeMedida(Long unidadeMedidaId) {
+        if (unidadeMedidaId == null) {
+            return null;
+        }
+
+        return unidadeMedidaRepository.findById(unidadeMedidaId)
+                .orElseThrow(() -> new ResourceNotFoundException("Grupo não encontrado com id: " + unidadeMedidaId));
     }
 
     private ProdutoResponseDTO toResponseDTO(Produto produto) {
@@ -102,6 +116,7 @@ public class ProdutoService {
                 grupoDTO,
                 produto.getDataCadastroProduto(),
                 produto.getNatureza(),
+                produto.getUnidadeMedida(),
                 produto.getReferencia(),
                 produto.getCodigo_EAN(),
                 produto.getImagem()

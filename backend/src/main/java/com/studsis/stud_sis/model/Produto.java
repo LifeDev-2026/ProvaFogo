@@ -1,5 +1,6 @@
 package com.studsis.stud_sis.model;
 
+import com.studsis.stud_sis.model.UnidadeMedida;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -50,6 +51,10 @@ public class Produto {
     @Enumerated(EnumType.STRING)
     @Column(name = "natureza", nullable = false)
     private NaturezaProduto natureza;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "unidade_medida_id", nullable = false)
+    private UnidadeMedida unidadeMedida;
 
     @Column(name = "referencia", nullable = false)
     private String referencia;
