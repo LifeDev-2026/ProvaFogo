@@ -18,7 +18,7 @@ public record ProdutoRequestDTO(
 
         @NotNull(message = "Preço é obrigatório")
         @Positive(message = "Preço deve ser maior que zero")
-        BigDecimal preco,
+        BigDecimal preco_compra,
 
         @NotNull(message = "Quantidade em estoque é obrigatória")
         @PositiveOrZero(message = "Quantidade em estoque não pode ser negativa")
@@ -31,7 +31,10 @@ public record ProdutoRequestDTO(
         NaturezaProduto natureza,
 
         @NotNull(message = "Unidade de medida é obrigatoria")
-        Long unidadeMedida
+        Long unidadeMedida,
+        String referencia,
+        String cod_EAN,
+        String imagem
 
 ) {
 }

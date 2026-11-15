@@ -11,7 +11,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-
 @Entity
 @Table(name = "produto", schema = "sch_empresa")
 @Getter
@@ -32,8 +31,8 @@ public class Produto {
     @Column(name = "descricao", length = 500)
     private String descricao;
 
-    @Column(name = "preco", nullable = false, precision = 10, scale = 2)
-    private BigDecimal preco;
+    @Column(name = "preco_compra", nullable = false, precision = 10, scale = 2)
+    private BigDecimal preco_compra;
 
     @Column(name = "quantidade_estoque", nullable = false)
     private Integer quantidadeEstoque;
@@ -56,6 +55,15 @@ public class Produto {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "unidade_medida_id", nullable = false)
     private UnidadeMedida unidadeMedida;
+
+    @Column(name = "referencia", nullable = false)
+    private String referencia;
+
+    @Column(name = "codigo_EAN", nullable = false)
+    private String codigo_EAN;
+
+    @Column(name = "imagem", nullable = false)
+    private String  imagem;
 
 
 
