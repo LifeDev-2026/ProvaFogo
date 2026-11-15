@@ -8,11 +8,15 @@ public record ProdutoResponseDTO(
         Long id,
         String nome,
         String descricao,
-        BigDecimal preco,
+        BigDecimal preco_compra,
         Integer quantidadeEstoque,
         Boolean ativo,
         GrupoResponseDTO grupo,
         LocalDateTime dataCadastroProduto,
-        NaturezaProduto natureza
+        NaturezaProduto natureza,
+        String referencia,
+        String cod_EAN,
+        String imagem
+
 ) {
 }
